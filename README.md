@@ -2,12 +2,12 @@
 
 Aplikasi web untuk menghitung determinan matriks 2×2 dan 3×3, beserta dengan langkah perhitungannya. 
 
-Determinan adalah nilai dari sebuah matriks persegi yang menunjukkan, antara lain, apakah matriks tersebut memiliki invers. Menghitungnya secara manual mudah salah, terutama pada matriks 3×3 yang melibatkan enam hasil kali dengan tanda berbeda. Karena itu, aplikasi tidak hanya menampilkan jawaban akhir, tetapi juga prosesnya, sehingga bisa dipakai sebagai alat bantu belajar.
+Determinan adalah nilai dari sebuah matriks persegi yang menunjukkan apakah matriks tersebut memiliki invers. Menghitungnya secara manual mudah salah, terutama pada matriks 3×3 yang melibatkan enam hasil kali dengan tanda berbeda. Karena itu, aplikasi tidak hanya menampilkan jawaban akhir, tetapi juga prosesnya, sehingga bisa dipakai sebagai alat bantu belajar.
 
 Metode yang dipakai bergantung pada ukuran matriks:
 
-- **Matriks 3×3** dihitung dengan **metode Sarrus**. Dua kolom pertama ditulis ulang di sebelah kanan matriks, lalu jumlah hasil kali tiga diagonal ke bawah dikurangi jumlah hasil kali tiga diagonal ke atas. Hasilnya diverifikasi dengan ekspansi kofaktor.
-- **Matriks 2×2** dihitung dengan **cara biasa**, yaitu `ad − bc` (hasil kali diagonal utama dikurangi hasil kali diagonal lainnya). Metode Sarrus tidak dipakai di sini karena hanya berlaku untuk matriks 3×3.
+- **Matriks 3×3** dihitung dengan **metode Sarrus**. Dua kolom pertama ditulis ulang di sebelah kanan matriks, lalu jumlah hasil kali tiga diagonal ke bawah dikurangi jumlah hasil kali tiga diagonal ke atas.
+- **Matriks 2×2** dihitung dengan **cara biasa**, yaitu `ad − bc` (hasil kali diagonal utama dikurangi hasil kali diagonal lainnya). Metode Sarrus tidak dipakai karena hanya berlaku untuk matriks 3×3.
 
 ## Fitur
 
@@ -20,7 +20,7 @@ Metode yang dipakai bergantung pada ukuran matriks:
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript murni. Aplikasi berjalan sepenuhnya di browser, tanpa server, basis data, atau framework. Font diambil dari Google Fonts. Tanpa internet, tampilan memakai font bawaan sistem.
+HTML, CSS, dan JavaScript.
 
 ## Struktur Berkas
 
