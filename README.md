@@ -1,68 +1,79 @@
-# Kalkulator Determinan Matriks (Metode Sarrus)
+# Kalkulator Determinan Matriks dengan Metode Sarrus
 
-Proyek Akhir Aljabar Linier. Aplikasi web untuk menghitung determinan matriks 2×2 dan 3×3 dengan metode Sarrus, menampilkan langkah perhitungan, memverifikasi hasil dengan ekspansi kofaktor, dan menentukan apakah matriks singular atau non-singular.
+Aplikasi web untuk menghitung determinan matriks 2×2 dan 3×3, beserta dengan langkah perhitungannya. Dibuat sebagai Project Akhir mata kuliah Aljabar Linier.
 
-Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework dan tanpa instalasi).
+Determinan adalah nilai dari sebuah matriks persegi yang menunjukkan, antara lain, apakah matriks tersebut memiliki invers. Menghitungnya secara manual mudah salah, terutama pada matriks 3×3 yang melibatkan enam hasil kali dengan tanda berbeda. Karena itu, aplikasi tidak hanya menampilkan jawaban akhir, tetapi juga prosesnya, sehingga bisa dipakai sebagai alat bantu belajar.
 
-## Cara menjalankan
+Metode yang dipakai bergantung pada ukuran matriks:
 
-1. Ekstrak folder proyek.
-2. Buka `index.html` di browser (Chrome, Edge, Firefox, atau Safari).
-
-Font diambil dari Google Fonts. Tanpa internet, tampilan tetap berfungsi dengan font bawaan sistem.
+- **Matriks 3×3** dihitung dengan **metode Sarrus**. Dua kolom pertama ditulis ulang di sebelah kanan matriks, lalu jumlah hasil kali tiga diagonal ke bawah dikurangi jumlah hasil kali tiga diagonal ke atas. Hasilnya diverifikasi dengan ekspansi kofaktor.
+- **Matriks 2×2** dihitung dengan **cara biasa**, yaitu `ad − bc` (hasil kali diagonal utama dikurangi hasil kali diagonal lainnya). Metode Sarrus tidak dipakai di sini karena hanya berlaku untuk matriks 3×3.
 
 ## Fitur
 
-- Pilihan ukuran matriks 2×2 atau 3×3.
-- Input bilangan bulat, negatif, atau desimal (titik atau koma), dengan validasi.
-- Diagram matriks dengan diagonal berwarna: utama (dijumlahkan) dan sekunder (dikurangkan).
-- Langkah perhitungan: hasil kali tiap diagonal, penjumlahan, dan pengurangan.
-- Verifikasi dengan ekspansi kofaktor sepanjang baris pertama, beserta status cocok atau tidak.
-- Interpretasi: singular (det = 0, tidak punya invers) atau non-singular (det ≠ 0, punya invers).
-- Dua tombol contoh (non-singular dan singular) dan tombol kosongkan.
+- Menghitung determinan matriks 2×2 (`ad − bc`) dan 3×3 (metode Sarrus)
+- Menampilkan diagram diagonal berwarna dan hasil kali tiap diagonal
+- Memverifikasi hasil 3×3 dengan ekspansi kofaktor baris pertama
+- Menentukan apakah matriks singular atau non-singular
+- Menerima bilangan bulat, negatif, dan desimal (titik atau koma)
+- Menyediakan tombol contoh (Non-singular dan Singular) serta tombol Kosongkan
 
-## Struktur file
+## Teknologi
 
-| File | Isi |
-|---|---|
-| `index.html` | Kerangka halaman dan area input/hasil |
-| `style.css` | Tampilan, palet warna, dan responsif |
-| `script.js` | Logika input, perhitungan Sarrus, kofaktor, dan render langkah |
-| `README.md` | Dokumentasi ini |
+HTML, CSS, dan JavaScript murni. Aplikasi berjalan sepenuhnya di browser, tanpa server, basis data, atau framework. Font diambil dari Google Fonts. Tanpa internet, tampilan memakai font bawaan sistem.
 
-## Konsep matematika
+## Struktur Berkas
 
-**Matriks 2×2**, A = [[a, b], [c, d]]:
+```
+Proyek AlLin/
+├── index.html   # Kerangka halaman: panel input dan panel hasil
+├── style.css    # Tampilan, warna, animasi diagonal, tata letak responsif
+├── script.js    # Validasi input, perhitungan, verifikasi, render hasil
+└── README.md    # Dokumentasi singkat
+```
 
-    det(A) = ad − bc
+## Cara Menjalankan
 
-**Matriks 3×3 (Sarrus)**, A = [[a, b, c], [d, e, f], [g, h, i]]. Dua kolom pertama ditulis ulang di sebelah kanan matriks:
+1. Unduh atau ekstrak proyek, dan pastikan semua berkas berada dalam satu folder.
+2. Klik ganda `index.html`, atau buka dengan Chrome, Edge, Firefox, atau Safari.
 
-    det(A) = aei + bfg + cdh − ceg − afh − bdi
+Alternatif lewat localhost (membutuhkan Python):
 
-- Tiga diagonal ke bawah (aei, bfg, cdh) dijumlahkan.
-- Tiga diagonal ke atas (ceg, afh, bdi) dikurangkan.
+```bash
+python3 -m http.server 8000
+```
 
-**Verifikasi (ekspansi kofaktor baris pertama)**:
+Lalu buka `http://localhost:8000`.
 
-    det(A) = a(ei − fh) − b(di − fg) + c(dh − eg)
+## Cara Menggunakan
 
-**Interpretasi**: det = 0 berarti singular (tidak punya invers); det ≠ 0 berarti non-singular (punya invers).
+1. Pilih ukuran matriks, **2 × 2** atau **3 × 3**.
+2. Isi semua elemen matriks.
+3. Tekan **Hitung determinan** atau tombol **Enter**.
+4. Lihat hasil, langkah perhitungan, dan status matriks.
 
-## Alur program (script.js)
+## Konsep Matematika
 
-1. `buildGrid()` membuat kotak input sesuai ukuran matriks.
-2. `parseMatrix()` membaca dan memvalidasi elemen; kotak yang salah ditandai.
-3. `compute()` menghitung hasil kali tiap diagonal dan determinan Sarrus.
-4. `cofactor()` menghitung determinan dengan ekspansi kofaktor sebagai pembanding.
-5. `render()` menampilkan hasil, diagram (`diagramSvg()`), langkah, dan interpretasi.
+Untuk matriks 2×2 `[[a, b], [c, d]]`:
 
-Galat pembulatan floating point dibulatkan ke 9 angka di belakang koma, dan nilai nol dibandingkan dengan toleransi 1e-9.
+```
+det(A) = ad − bc
+```
 
-## Contoh uji
+Untuk matriks 3×3 `[[a, b, c], [d, e, f], [g, h, i]]`:
 
-| Matriks | det | Keterangan |
+```
+Sarrus   : det(A) = aei + bfg + cdh − ceg − afh − bdi
+Kofaktor : det(A) = a(ei − fh) − b(di − fg) + c(dh − eg)
+```
+
+- `det(A) = 0`: matriks **singular**, tidak memiliki invers.
+- `det(A) ≠ 0`: matriks **non-singular**, memiliki invers.
+
+## Contoh Hasil
+
+| Matriks | Determinan | Keterangan |
 |---|---|---|
-| [[2, 1, 3], [0, −1, 4], [1, 2, 5]] | −19 | Non-singular |
-| [[1, 2, 3], [4, 5, 6], [7, 8, 9]] | 0 | Singular |
-| [[3, 8], [4, 6]] | −14 | Non-singular (2×2) |
+| `[[2,1,3],[0,−1,4],[1,2,5]]` | −19 | Non-singular |
+| `[[1,2,3],[4,5,6],[7,8,9]]` | 0 | Singular |
+| `[[3,8],[4,6]]` | −14 | Non-singular |
