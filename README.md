@@ -1,6 +1,6 @@
 # Kalkulator Determinan Matriks dengan Metode Sarrus
 
-Aplikasi web untuk menghitung determinan matriks 2×2 dan 3×3, beserta dengan langkah perhitungannya. Dibuat sebagai Project Akhir mata kuliah Aljabar Linier.
+Aplikasi web untuk menghitung determinan matriks 2×2 dan 3×3, beserta dengan langkah perhitungannya. 
 
 Determinan adalah nilai dari sebuah matriks persegi yang menunjukkan, antara lain, apakah matriks tersebut memiliki invers. Menghitungnya secara manual mudah salah, terutama pada matriks 3×3 yang melibatkan enam hasil kali dengan tanda berbeda. Karena itu, aplikasi tidak hanya menampilkan jawaban akhir, tetapi juga prosesnya, sehingga bisa dipakai sebagai alat bantu belajar.
 
