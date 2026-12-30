@@ -66,7 +66,3 @@ Galat pembulatan floating point dibulatkan ke 9 angka di belakang koma, dan nila
 | [[2, 1, 3], [0, −1, 4], [1, 2, 5]] | −19 | Non-singular |
 | [[1, 2, 3], [4, 5, 6], [7, 8, 9]] | 0 | Singular |
 | [[3, 8], [4, 6]] | −14 | Non-singular (2×2) |
-
-## Palet warna
-
-Fresh `#4ABDAC` (diagonal utama), Vermillion `#FC4A1A` (diagonal sekunder), Sunshine `#F7B733` (hasil determinan), Clean `#DFDCE3` (netral).
