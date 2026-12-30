@@ -1,0 +1,77 @@
+// Project Akhir Aljabar Linier - Hasya Nur Amalina Rahman - 140810250002 - Kelas C
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Determinan Matriks – Metode Sarrus</title>
+  <meta name="description" content="Hitung determinan matriks 2×2 dan 3×3 dengan metode Sarrus, disertai dengan langkah perhitungan dan verifikasi ekspansi kofaktor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="top-inner">
+      <p class="badge">Aljabar Linier</p>
+      <h1>Kalkulator Determinan Matriks</h1>
+      <p class="lead">Metode Sarrus untuk matriks 2×2 dan 3×3, disertai dengan langkah perhitungan dan verifikasi ekspansi kofaktor.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel input-panel" aria-labelledby="judul-input">
+      <h2 id="judul-input">Masukkan matriks</h2>
+
+      <div class="size-switch" role="group" aria-label="Ukuran matriks">
+        <button type="button" class="size-btn" data-size="2" aria-pressed="false">2 × 2</button>
+        <button type="button" class="size-btn" data-size="3" aria-pressed="true">3 × 3</button>
+      </div>
+
+      <div id="matrix-grid" class="matrix-grid" role="group" aria-label="Elemen matriks"></div>
+
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" id="btn-hitung" class="btn btn-primary">Hitung determinan</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost">Kosongkan</button>
+      </div>
+
+      <div class="examples">
+        <p class="examples-label">Coba contoh</p>
+        <div class="examples-row">
+          <button type="button" class="chip" id="ex-nonsingular">Non-singular</button>
+          <button type="button" class="chip" id="ex-singular">Singular</button>
+        </div>
+      </div>
+
+      <p class="hint">Boleh memakai bilangan bulat, negatif, atau desimal (titik atau koma).</p>
+    </section>
+
+    <section class="panel output-panel" id="output" aria-live="polite" aria-labelledby="judul-output">
+      <h2 id="judul-output" class="sr-only">Hasil perhitungan</h2>
+      <div class="empty" id="empty-state">
+        <svg class="empty-art" viewBox="0 0 120 80" aria-hidden="true">
+          <path class="line-plus" d="M14 10 L70 70" />
+          <path class="line-minus" d="M70 10 L14 70" />
+          <path class="line-plus" d="M42 10 L98 70" style="opacity:.45" />
+          <path class="line-minus" d="M98 10 L42 70" style="opacity:.45" />
+        </svg>
+        <p class="empty-title">Belum ada perhitungan</p>
+        <p class="empty-text">Isi elemen matriks, lalu pilih <strong>Hitung determinan</strong>. Langkah Sarrus akan muncul di sini.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Proyek Akhir Aljabar Linier – Kalkulator Determinan Metode Sarrus</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
